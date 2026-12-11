@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
 import android.view.inputmethod.InputMethodManager
@@ -112,7 +114,7 @@ class MainActivity : Activity() {
             b.setOnClickListener {
                 when (label) {
                     "EXECUTE" -> executeScript()
-                    "STOP" -> log("Lua execution is synchronous; restart the script to run again.")
+                    "STOP" -> log("Stop control is a placeholder; stopping running Lua is not implemented yet.")
                     "SAVE" -> saveScript()
                     "CLEAR" -> editor.setText("")
                 }
@@ -297,4 +299,9 @@ class MainActivity : Activity() {
     ).apply { setMargins(0, dp(3), 0, dp(4)) }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+    private class SimpleTextWatcher(private val changed: () -> Unit) : TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = changed()
+        override fun afterTextChanged(s: Editable?) = Unit
+    }
 }
